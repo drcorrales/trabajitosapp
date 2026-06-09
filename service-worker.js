@@ -1,6 +1,6 @@
-// service-worker.js — Trabajitos (rutas corregidas para /trabajitos/)
-const CACHE_NAME = 'trabajitos-v3.0';
-const BASE = '/trabajitos';
+// service-worker.js — Trabajitos PWA
+const CACHE_NAME = 'trabajitos-v5.0';
+const BASE = '/trabajitosapp';
 
 const URLS_TO_CACHE = [
   BASE + '/index.html',
@@ -31,7 +31,6 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
-  // Recursos externos (imágenes, fuentes): cache first
   if (event.request.url.includes('randomuser.me') ||
       event.request.url.includes('ui-avatars.com') ||
       event.request.url.includes('fonts.gstatic.com') ||
@@ -40,9 +39,8 @@ self.addEventListener('fetch', event => {
       caches.match(event.request).then(cached => {
         if (cached) return cached;
         return fetch(event.request).then(res => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200)
             caches.open(CACHE_NAME).then(c => c.put(event.request, res.clone()));
-          }
           return res;
         }).catch(() => new Response('', { status: 404 }));
       })
@@ -50,12 +48,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Recursos locales: network first, fallback a cache
   event.respondWith(
     fetch(event.request).then(res => {
-      if (res && res.status === 200) {
+      if (res && res.status === 200)
         caches.open(CACHE_NAME).then(c => c.put(event.request, res.clone()));
-      }
       return res;
     }).catch(() =>
       caches.match(event.request)
