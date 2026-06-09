@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FF6600">
+  <meta name="description" content="Trabajitos - Conectamos confianza con soluciones. Trabajadores verificados para servicios del hogar en Managua, Masaya y Carazo.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Trabajitos">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Trabajitos — Servicios del Hogar</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32"  href="icons/icon-96x96.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- OFFLINE BANNER -->
+<div class="offline-banner" id="offline-banner">📡 Sin conexión — mostrando datos guardados</div>
+
+<!-- ════════════════════════════
+     NAVBAR
+════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-logo" onclick="App.navigate('home')">
+      <div class="nav-logo-icon">🔧</div>
+      <div class="nav-logo-text">Trabaj<span>itos</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="App.navigate('home');return false">Inicio</a></li>
+      <li><a href="#" onclick="App.navigate('categories');return false">Servicios</a></li>
+      <li><a href="#" onclick="App.navigate('report');return false">Soporte</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="install-btn" class="btn" onclick="App.installPWA()">📲 Instalar App</button>
+      <button class="btn btn-primary btn-sm" onclick="App.navigate('categories')">Buscar trabajador</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="App.navigate('home');closeMenu();return false">🏠 Inicio</a>
+  <a href="#" onclick="App.navigate('categories');closeMenu();return false">🔧 Servicios</a>
+  <a href="#" onclick="App.navigate('report');closeMenu();return false">📋 Soporte</a>
+  <a href="#" onclick="App.installPWA();closeMenu();return false">📲 Instalar App</a>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: HOME
+════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">✅ Plataforma de confianza en Nicaragua</div>
+        <h1>Conectamos <span>confianza</span><br>con soluciones.</h1>
+        <p>Encuentra trabajadores verificados para tu hogar en Managua, Masaya y Carazo. Rápido, seguro y profesional.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="App.navigate('categories')">🔍 Encontrar trabajadores</button>
+          <button class="btn btn-secondary btn-lg" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">¿Cómo funciona?</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">36+</span><span class="stat-label">Trabajadores</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Categorías</span></div>
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">Ciudades</span></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Verificados</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-float">
+          <div class="worker-mini">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Carlos+Mendoza&background=FF6600&color=fff&size=80'">
+            <div class="info"><h4>Carlos Mendoza</h4><span>Electricista ⚡</span></div>
+            <div class="badge-verified">✓ Verificado</div>
+          </div>
+          <div class="worker-mini">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sofía"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Sofia+Martinez&background=FF6600&color=fff&size=80'">
+            <div class="info"><h4>Sofía Martínez</h4><span>Limpieza ✨</span></div>
+            <div class="badge-verified">✓ Verificado</div>
+          </div>
+          <div class="rating-row" style="justify-content:center;margin-top:12px">
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+            <span style="font-size:13px;color:#777;margin-left:6px">4.9 promedio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Simple y rápido</div>
+        <h2>¿Cómo funciona Trabajitos?</h2>
+        <p>En solo 4 pasos tienes al profesional que necesitas en tu puerta.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Elige un servicio</h3>
+          <p>Selecciona la categoría que necesitas de nuestra amplia lista de servicios del hogar.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Explora perfiles</h3>
+          <p>Revisa calificaciones, experiencia y reseñas de trabajadores verificados cerca de ti.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Contrata fácil</h3>
+          <p>Contacta directamente por WhatsApp o chat interno y confirma tu servicio al instante.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Califica y listo</h3>
+          <p>Al finalizar el servicio, califica tu experiencia y ayuda a la comunidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES PREVIEW -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Servicios disponibles</div>
+        <h2>¿Qué necesitas hoy?</h2>
+        <p>Trabajadores especializados en cada área, disponibles en tu ciudad.</p>
+      </div>
+      <div class="categories-grid" id="home-categories-grid"></div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Tu seguridad es prioridad</div>
+        <h2>¿Por qué confiar en Trabajitos?</h2>
+        <p>Cada trabajador pasa por un proceso riguroso de verificación antes de aparecer en la plataforma.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card"><div class="trust-icon">🪪</div><h3>Identidad verificada</h3><p>Verificamos cédula de identidad y datos personales de cada trabajador antes de activar su perfil.</p></div>
+        <div class="trust-card"><div class="trust-icon">📋</div><h3>Revisión manual</h3><p>Nuestro equipo revisa personalmente cada solicitud, referencias y antecedentes laborales.</p></div>
+        <div class="trust-card"><div class="trust-icon">⭐</div><h3>Calificación comunitaria</h3><p>Los clientes califican cada servicio. Trabajadores con baja calificación son revisados.</p></div>
+        <div class="trust-card"><div class="trust-icon">💬</div><h3>Atención personalizada</h3><p>Soporte directo ante cualquier inconveniente. Tu satisfacción es nuestra garantía.</p></div>
+        <div class="trust-card"><div class="trust-icon">🛡️</div><h3>Perfil confiable</h3><p>Historial completo: años de experiencia, trabajos realizados y reseñas verificadas visibles.</p></div>
+        <div class="trust-card"><div class="trust-icon">📞</div><h3>Soporte disponible</h3><p>Reporta cualquier problema y nuestro equipo actuará en menos de 24 horas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONES -->
+  <section class="zones-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Cobertura inicial</div>
+        <h2>Operamos en tu ciudad</h2>
+        <p>Comenzamos en los departamentos con mayor demanda y seguimos expandiendo.</p>
+      </div>
+      <div class="zones-grid">
+        <div class="zone-chip">🏙️ Managua</div>
+        <div class="zone-chip">🏘️ Masaya</div>
+        <div class="zone-chip">🌿 Carazo</div>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,0.65);margin-top:20px;font-size:14px">Próximamente: Granada · León · Estelí</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="icon">🔧</div>
+            <div class="text">Trabaj<span>itos</span></div>
+          </div>
+          <p class="footer-desc">La plataforma digital que conecta personas que necesitan servicios para el hogar con trabajadores independientes verificados en Nicaragua.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#" onclick="App.navigate('workers',{categoryId:'electricidad'});return false">Electricidad</a></li>
+            <li><a href="#" onclick="App.navigate('workers',{categoryId:'plomeria'});return false">Plomería</a></li>
+            <li><a href="#" onclick="App.navigate('workers',{categoryId:'jardineria'});return false">Jardinería</a></li>
+            <li><a href="#" onclick="App.navigate('workers',{categoryId:'albanileria'});return false">Albañilería</a></li>
+            <li><a href="#" onclick="App.navigate('workers',{categoryId:'pintura'});return false">Pintura</a></li>
+            <li><a href="#" onclick="App.navigate('workers',{categoryId:'limpieza'});return false">Limpieza</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Nosotros</a></li>
+            <li><a href="#">Cómo funciona</a></li>
+            <li><a href="#">Ser trabajador</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="#" onclick="App.navigate('report');return false">Reportar problema</a></li>
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Trabajitos. Todos los derechos reservados.</p>
+        <p style="color:rgba(255,255,255,0.3)">Hecho con ❤️ en Nicaragua</p>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+
+<!-- ════════════════════════════
+     PAGE: CATEGORIES
+════════════════════════════ -->
+<div id="page-categories" class="page">
+  <div class="inner-page-wrap">
+    <div class="container">
+      <button class="page-back" onclick="App.navigate('home')">← Inicio</button>
+      <div class="section-header" style="text-align:left">
+        <div class="section-tag">Elige tu servicio</div>
+        <h2>¿Qué necesitas?</h2>
+        <p>Selecciona una categoría para ver los trabajadores disponibles.</p>
+      </div>
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     PAGE: WORKERS
+════════════════════════════ -->
+<div id="page-workers" class="page">
+  <div class="inner-page-wrap">
+    <div class="container">
+      <button class="page-back" onclick="App.navigate('categories')">← Categorías</button>
+      <div id="workers-header"></div>
+      <div class="workers-grid" id="workers-grid"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     PAGE: PROFILE
+════════════════════════════ -->
+<div id="page-profile" class="page">
+  <div class="inner-page-wrap">
+    <div class="container" id="profile-container"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     PAGE: REPORT
+════════════════════════════ -->
+<div id="page-report" class="page">
+  <div class="inner-page-wrap">
+    <div class="container">
+      <button class="page-back" onclick="App.navigate('home')">← Volver</button>
+      <div class="report-card">
+        <div id="report-form-container">
+          <h1>Centro de Soporte</h1>
+          <p class="subtitle">¿Tuviste algún problema? Cuéntanos y lo resolveremos en menos de 24 horas.</p>
+          <form id="report-form" onsubmit="App.submitReport(event)">
+            <div class="form-group">
+              <label>Tipo de reporte *</label>
+              <select class="form-control" required>
+                <option value="">Selecciona una opción</option>
+                <option>Incumplimiento del trabajador</option>
+                <option>Mala atención o trato</option>
+                <option>Trabajo mal realizado</option>
+                <option>Problema técnico con la app</option>
+                <option>Cobro incorrecto</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nombre del trabajador (si aplica)</label>
+              <input type="text" class="form-control" placeholder="Nombre del trabajador">
+            </div>
+            <div class="form-group">
+              <label>Fecha del servicio</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Describe el problema *</label>
+              <textarea class="form-control" placeholder="Describe detalladamente lo que ocurrió..." required style="min-height:120px;resize:vertical"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Tu nombre *</label>
+              <input type="text" class="form-control" placeholder="Tu nombre completo" required>
+            </div>
+            <div class="form-group">
+              <label>Teléfono o correo *</label>
+              <input type="text" class="form-control" placeholder="Para darte seguimiento" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px">📤 Enviar reporte</button>
+          </form>
+          <div class="report-success" id="report-success">
+            <div class="success-icon">✅</div>
+            <h2>¡Reporte recibido!</h2>
+            <p>Tu reporte ha sido enviado. Nuestro equipo lo revisará y te contactará en menos de 24 horas.</p>
+            <button class="btn btn-primary" style="margin-top:24px" onclick="App.navigate('home')">Volver al inicio</button>
+          </div>
+        </div>
+        <div class="trust-callout">
+          <h4>🛡️ Nuestro compromiso</h4>
+          <div class="trust-callout-items">
+            <div>✓ Respuesta en menos de 24 horas</div>
+            <div>✓ Investigamos cada caso a fondo</div>
+            <div>✓ Trabajadores con mala conducta son suspendidos</div>
+            <div>✓ Tu seguridad es nuestra prioridad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     CHAT (overlay fullscreen)
+════════════════════════════ -->
+<div id="chat-overlay" class="chat-overlay">
+  <div class="chat-header">
+    <button class="chat-back" onclick="App.closeChat()">←</button>
+    <img id="chat-worker-img" src="" alt="Trabajador"
+         onerror="this.src='https://ui-avatars.com/api/?name=Trabajador&background=FF6600&color=fff&size=80'">
+    <div class="chat-header-info">
+      <h3 id="chat-worker-name">Trabajador</h3>
+      <span class="online-dot">● En línea</span>
+    </div>
+    <button class="btn btn-whatsapp btn-sm" id="chat-wa-btn" onclick="App.chatOpenWA()">💬 WhatsApp</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" class="chat-input" placeholder="Escribe un mensaje..." maxlength="300">
+    <button class="chat-send" onclick="App.sendChatMessage()">➤</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     BOTTOM NAV
+════════════════════════════ -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bnav-item active" id="bnav-home" onclick="App.navigate('home')">
+      <span class="icon">🏠</span><span class="label">Inicio</span>
+    </div>
+    <div class="bnav-item" id="bnav-categories" onclick="App.navigate('categories')">
+      <span class="icon">🔧</span><span class="label">Servicios</span>
+    </div>
+    <div class="bnav-item" id="bnav-report" onclick="App.navigate('report')">
+      <span class="icon">📋</span><span class="label">Soporte</span>
+    </div>
+    <div class="bnav-item" onclick="App.installPWA()">
+      <span class="icon">📲</span><span class="label">Instalar</span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════
+     MODAL: HIRE WIZARD
+════════════════════════════ -->
+<div class="modal-overlay" id="modal-hire" onclick="if(event.target===this&&App.wizardStep<2)App.closeModal('modal-hire')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Contratar servicio</h2>
+      <button class="modal-close" onclick="App.closeModal('modal-hire')">✕</button>
+    </div>
+    <div class="wizard-steps">
+      <div class="wizard-step-dot active" id="wdot-0"></div>
+      <div class="wizard-step-dot" id="wdot-1"></div>
+      <div class="wizard-step-dot" id="wdot-2"></div>
+      <div class="wizard-step-dot" id="wdot-3"></div>
+    </div>
+    <div id="wizard-content" class="wizard-content"></div>
+    <button class="btn btn-primary btn-full" id="wizard-next" onclick="App.wizardNext()">Continuar →</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     MODAL: RATING
+════════════════════════════ -->
+<div class="modal-overlay" id="modal-rating" onclick="if(event.target===this)App.closeModal('modal-rating')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Calificar servicio</h2>
+      <button class="modal-close" onclick="App.closeModal('modal-rating')">✕</button>
+    </div>
+    <p style="font-size:14px;color:var(--gray-text);margin-bottom:4px;text-align:center">¿Cómo estuvo el servicio?</p>
+    <div class="rating-stars-input">
+      <button class="star-btn" onclick="App.updateRatingStars(1)">⭐</button>
+      <button class="star-btn" onclick="App.updateRatingStars(2)">⭐</button>
+      <button class="star-btn" onclick="App.updateRatingStars(3)">⭐</button>
+      <button class="star-btn" onclick="App.updateRatingStars(4)">⭐</button>
+      <button class="star-btn" onclick="App.updateRatingStars(5)">⭐</button>
+    </div>
+    <textarea id="review-input" class="review-textarea" placeholder="Cuéntanos cómo fue tu experiencia (opcional)..."></textarea>
+    <button class="btn btn-primary btn-full" onclick="App.submitRating()">⭐ Enviar calificación</button>
+  </div>
+</div>
+
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+
+<!-- ════════════════════════════
+     SCRIPTS
+════════════════════════════ -->
+<script src="data/categories.js"></script>
+<script src="data/workers.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(r => console.log('[SW] Registrado:', r.scope))
+        .catch(e => console.warn('[SW] Error:', e));
+    });
+  }
+</script>
+</body>
+</html>
